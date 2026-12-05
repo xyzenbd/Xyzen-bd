@@ -60,7 +60,7 @@ footer{border-top:1px solid var(--line);padding:26px 14px;text-align:center;colo
 .st{display:inline-block;padding:2px 10px;border-radius:12px;background:#eee;font-size:12px;font-weight:700;text-transform:uppercase}.st.confirmed,.st.shipped{background:#fff3cd}.st.delivered{background:#d9f2dc}.st.cancelled{background:#f8d7da}
 .at{display:flex;gap:6px;overflow-x:auto;margin:14px 0}.at button{border:1px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap;text-transform:uppercase;font-size:12px}.at button.on{background:var(--ink);color:#fff}
 .ar{border:1px solid var(--line);padding:12px;margin:10px 0}.ar .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ar .b .btn{padding:6px 12px;font-size:12px}
-body.home:not(.sc) header{position:fixed;left:0;right:0;top:0;background:transparent;box-shadow:none}body.home:not(.sc) .lg{visibility:hidden}body.home:not(.sc) .ib{color:#fff}body.home:not(.sc) .bars{background:#fff;box-shadow:0 8px 0 #fff,0 -8px 0 #fff}body.home:not(.sc) .cnt{background:#fff;color:#000}body.home #ann,body.home header,body.home footer{display:none}body.home main{padding-top:0}
+body.home:not(.scr) header{position:fixed;left:0;right:0;top:0;background:transparent;box-shadow:none}body.home:not(.scr) .lg{visibility:hidden}body.home:not(.scr) .ib{color:#fff}body.home:not(.scr) .bars{background:#fff;box-shadow:0 8px 0 #fff,0 -8px 0 #fff}body.home:not(.scr) .cnt{background:#fff;color:#000}body.home #ann,body.home header,body.home footer{display:none}body.home main{padding-top:0}
 </style></head><body>
 <header><button class="ib" onclick="op('sd')" aria-label="menu"><span class="bars"></span></button><a href="#/" class="lg"><img src="logo.png" alt="XYZEN.BD"></a><button class="ib" onclick="cartD()" aria-label="cart">🛍<span class="cnt" id="cn">0</span></button></header>
 <div id="ann" hidden></div>
@@ -144,7 +144,7 @@ account:()=>{if(!USER)return (location.hash='#/login','');const A=(UD&&UD.addres
 admin:()=>ADMIN?adm():`<h2 style="text-align:center">Admin</h2><p class="mu" style="text-align:center">${USER?'This account is not an admin.<br><small>Logged in as: '+esc(USER.email||'?')+' · verified: '+USER.emailVerified+'<br>Check: '+esc(window.ADERR||'checking…')+'</small>':'Login with the admin Gmail to manage the store.'}</p>${USER?'':'<a class="btn w" href="#/login">Login</a>'}`
 };
 let OD=null,PM='cod';
-addEventListener('scroll',()=>document.body.classList.toggle('sc',scrollY>innerHeight-90),{passive:true});
+addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>innerHeight-90),{passive:true});
 function render(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('app').contains(a))return;const {seg,q}=nav(),f=V[seg[0]||'home']||V.home;document.body.classList.toggle('home',!seg[0]||seg[0]==='home');$('app').innerHTML=f(seg,q);$('cn').textContent=CART.reduce((x,i)=>x+i.q,0);
  $('ft').innerHTML=`<h3 style="font-size:15px;margin-bottom:10px">Follow us</h3><div class="so">${soc()}</div><br><br>Copyright ${new Date().getFullYear()} © ${esc(ST.name||'xyzen.bd')}`;if(seg[0]==='account'&&USER)myOrders()}
 function nav(){const h=location.hash.slice(1)||'/',[p,qs]=h.split('?');return{seg:p.split('/').filter(Boolean),q:Object.fromEntries(new URLSearchParams(qs||''))}}

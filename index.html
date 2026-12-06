@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>XYZEN.BD</title>
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0b1020">
 <link rel="icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#111;--mu:#767676;--line:#e6e6e6;--ac:#111;--red:#c0392b;--ok:#2e7d32}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -61,6 +61,28 @@ footer{border-top:1px solid var(--line);padding:26px 14px;text-align:center;colo
 .at{display:flex;gap:6px;overflow-x:auto;margin:14px 0}.at button{border:1px solid var(--ink);background:#fff;padding:8px 14px;font-weight:700;cursor:pointer;white-space:nowrap;text-transform:uppercase;font-size:12px}.at button.on{background:var(--ink);color:#fff}
 .ar{border:1px solid var(--line);padding:12px;margin:10px 0}.ar .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.ar .b .btn{padding:6px 12px;font-size:12px}
 body.home:not(.scr) header{position:fixed;left:0;right:0;top:0;background:transparent;box-shadow:none}body.home:not(.scr) .lg{visibility:hidden}body.home:not(.scr) .ib{color:#fff}body.home:not(.scr) .bars{background:#fff;box-shadow:0 8px 0 #fff,0 -8px 0 #fff}body.home:not(.scr) .cnt{background:#fff;color:#000}body.home #ann,body.home header,body.home footer{display:none}body.home main{padding-top:0}
+/* premium */
+:root{--ink:#0b1020;--mu:#6b7194;--line:#e3e5f3;--ac:#0b1020;--gold:#f2b705;--ind:#5a5ff0}
+body{font:15px/1.55 'Plus Jakarta Sans',Lato,system-ui,sans-serif;background:#f1f2fb}
+h1,h2,h3,.pt,.price{font-family:'Barlow Condensed','Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:.02em}
+header{top:10px;margin:10px 12px 0;height:62px;border-radius:999px;background:#0b1020;box-shadow:0 10px 30px rgba(11,16,32,.28);padding:0 8px}
+.lg img{height:36px;filter:invert(1);mix-blend-mode:screen}.ib{color:#fff}.bars{background:#fff;box-shadow:0 8px 0 #fff,0 -8px 0 #fff}.cnt{background:var(--gold);color:#0b1020}
+.hero{background:radial-gradient(120% 80% at 85% 0,#2c3270 0,transparent 55%),radial-gradient(80% 60% at 8% 100%,rgba(242,183,5,.2),transparent 60%),linear-gradient(160deg,#111b47,#080c1c 72%);border-radius:0 0 44px 44px;justify-content:flex-start;padding:0 26px}
+.hero .hw{width:100%}.hero .ey{color:var(--gold);letter-spacing:.3em;font-weight:800;font-size:12px;text-transform:uppercase}
+.hero .wm{font:800 clamp(52px,16vw,150px)/.9 'Barlow Condensed',Oswald,Impact,'Arial Narrow',sans-serif;white-space:nowrap;letter-spacing:0;color:#fff;border-left:5px solid var(--gold);padding-left:16px;margin:18px 0 14px;text-transform:uppercase}.hero .wm b{color:var(--gold)}
+.hero .tg{color:#aab0d6;margin:0 0 30px;padding-left:21px}
+.hero .btn{background:var(--gold);color:#0b1020;border:0;border-radius:999px;padding:16px 46px;font:800 16px 'Plus Jakarta Sans',sans-serif;box-shadow:0 12px 30px rgba(242,183,5,.35)}
+.btn{border-radius:999px;background:#0b1020;border-color:#0b1020;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;letter-spacing:.04em}.btn.o{background:#fff;color:#0b1020;border-color:#d9dcf0}
+.im{border-radius:22px}.pc{background:#fff;border-radius:26px;padding:10px;box-shadow:0 10px 26px rgba(40,48,110,.09)}.pc small{color:var(--ind);margin-top:10px}.pc h3{font-size:19px}
+.chips a{border-radius:999px;background:#fff;border:1px solid var(--line)}.chips a.on{background:var(--ind);border-color:var(--ind);color:#fff}
+.box,.ar{background:#fff;border-radius:22px;border:1px solid var(--line)}
+select,input,textarea{border-radius:14px;background:#fff;border:1px solid #d9dcf0}
+.sz{border-radius:14px}.sz.on{border:2px solid var(--ind);color:var(--ind)}.qty{border-radius:14px;overflow:hidden}
+.tabs{border-color:var(--ind)}.tabs b.on{color:var(--ind)}.msg{border-radius:14px;border:1px solid #f2d37a;background:#fff9e5}
+aside{background:#fff;border-radius:0 28px 28px 0}#cd{border-radius:28px 0 0 28px}aside .l{background:#f1f2fb;border:0;border-radius:16px;margin:8px 0;padding:16px}
+footer{background:#0b1020;color:#aab0d6;border:0;border-radius:36px 36px 0 0;margin-top:40px}footer .so a{border-color:#39406b;color:#aab0d6}
+#toast{background:#0b1020;border:1px solid var(--gold)}.at button{border-radius:999px;background:#fff}.at button.on{background:var(--ind);border-color:var(--ind);color:#fff}.st{border-radius:999px}
+body.home header,body.home footer,body.home #ann{display:none}
 </style></head><body>
 <header><button class="ib" onclick="op('sd')" aria-label="menu"><span class="bars"></span></button><a href="#/" class="lg"><img src="logo.png" alt="XYZEN.BD"></a><button class="ib" onclick="cartD()" aria-label="cart">🛍<span class="cnt" id="cn">0</span></button></header>
 <div id="ann" hidden></div>
@@ -80,6 +102,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"]/g,c=>
 const lsg=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},lss=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const tk=n=>'৳'+Number(n||0).toLocaleString('en-IN'),np=p=>p.sale||p.price;
 const DIST="Bagerhat,Bandarban,Barguna,Barishal,Bhola,Bogura,Brahmanbaria,Chandpur,Chattogram,Chuadanga,Cox's Bazar,Cumilla,Dhaka,Dinajpur,Faridpur,Feni,Gaibandha,Gazipur,Gopalganj,Habiganj,Jamalpur,Jashore,Jhalokati,Jhenaidah,Joypurhat,Khagrachhari,Khulna,Kishoreganj,Kurigram,Kushtia,Lakshmipur,Lalmonirhat,Madaripur,Magura,Manikganj,Meherpur,Moulvibazar,Munshiganj,Mymensingh,Naogaon,Narail,Narayanganj,Narsingdi,Natore,Netrokona,Nilphamari,Noakhali,Pabna,Panchagarh,Patuakhali,Pirojpur,Rajbari,Rajshahi,Rangamati,Rangpur,Satkhira,Shariatpur,Sherpur,Sirajganj,Sunamganj,Sylhet,Tangail,Thakurgaon".split(',');
+const ADMAPP=false;
 let PR=[],CT=[],ST={qr:'qr.jpg'},CART=lsg('cart',[]),USER=null,UD=null,ADMIN=false,AO=[],AS=[],IM={},LIM=12,FO=false,SEL='',QTY=1,GI=0,TAB='d',AT='orders',CP=null,EDIT=null,OF='all';
 const gp=id=>PR.find(p=>p.id===id),cn=id=>(CT.find(c=>c.id===id)||{}).name||'',vis=()=>PR.filter(p=>!p.hide);
 const stock=p=>Object.values(p.sizes||{}).reduce((a,b)=>a+(+b||0),0),oos=p=>stock(p)<1;
@@ -95,7 +118,7 @@ db.collection('products').onSnapshot(s=>{PR=s.docs.map(d=>({id:d.id,...d.data()}
 db.collection('cats').onSnapshot(s=>{CT=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.name||'').localeCompare(b.name||''));render()},()=>{});
 db.doc('settings/site').onSnapshot(d=>{ST=d.exists?d.data():{};if(!ST.qr)ST.qr='qr.jpg';document.documentElement.style.setProperty('--ac',ST.accent||'#111');document.title=(ST.name||'XYZEN.BD');const a=$('ann');a.hidden=!ST.ann;a.textContent=ST.ann||'';render()},()=>{});
 window.AUTHR=false;au.onAuthStateChanged(async u=>{USER=u;UD=null;ADMIN=false;AO=[];if(u){try{const d=await db.doc('users/'+u.uid).get();UD=d.exists?d.data():{name:u.displayName||'',addresses:[]}}catch(e){UD={addresses:[]}}
- try{await db.doc('admin/_probe').set({t:Date.now()});ADMIN=true;db.collection('orders').orderBy('t','desc').onSnapshot(s=>{AO=s.docs.map(d=>({id:d.id,...d.data()}));render()});db.collection('subs').onSnapshot(s=>{AS=s.docs.map(d=>d.id);render()})}catch(e){window.ADERR=e.code||String(e);render()}}
+ try{if(!ADMAPP)throw{code:'public-site'};await db.doc('admin/_probe').set({t:Date.now()});ADMIN=true;db.collection('orders').orderBy('t','desc').onSnapshot(s=>{AO=s.docs.map(d=>({id:d.id,...d.data()}));render()});db.collection('subs').onSnapshot(s=>{AS=s.docs.map(d=>d.id);render()})}catch(e){window.ADERR=e.code||String(e);render()}}
  window.AUTHR=true;render()});
 // ---------- cart ----------
 function sv(){lss('cart',CART);$('cn').textContent=CART.reduce((a,i)=>a+i.q,0);if(document.body.classList.contains('sc'))cartD(1)}
@@ -115,7 +138,7 @@ function nlS(){const e=$('nm').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.t
 // ---------- views ----------
 const card=p=>`<a class="pc" href="#/p/${p.id}"><div class="im"><img loading="lazy" src="${p.thumb||''}">${oos(p)?'<i>Out of stock</i>':''}</div><small>${esc(cn(p.cat))}</small><h3>${esc(p.name)}</h3><div class="pr">${p.sale?`<s>${tk(p.price)}</s><b>${tk(p.sale)}</b>`:`<b style="color:#111">${tk(p.price)}</b>`}</div></a>`;
 const V={
-home:()=>{const h=ST.hero;return `<section class="hero" style="${h?`background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.55)),url(${h})`:''}"><div style="text-align:center"><img class="hl" src="logo.png" alt="XYZEN.BD"><br><a class="btn" href="#/shop">${esc(ST.heroBtn||'Shop now')}</a></div></section>`},
+home:()=>{const h=ST.hero;return `<section class="hero" style="${h?`background-image:linear-gradient(rgba(0,0,0,.2),rgba(0,0,0,.55)),url(${h})`:''}"><div class="hw"><div class="ey">Est. 2025 · Clothing</div><div class="wm">XYZEN<b>.BD</b></div><p class="tg">${esc(ST.tagline||'Premium streetwear. Cash on delivery all over Bangladesh.')}</p><a class="btn" href="#/shop">${esc(ST.heroBtn||'Shop now')}</a></div></section>`},
 shop:(s,q)=>{let l=vis();if(q.c)l=l.filter(p=>p.cat===q.c);if(q.q){const t=q.q.toLowerCase();l=l.filter(p=>(p.name+' '+cn(p.cat)).toLowerCase().includes(t))}if(q.s==='pa')l.sort((a,b)=>np(a)-np(b));if(q.s==='pd')l.sort((a,b)=>np(b)-np(a));
  return `<p class="bc"><a href="#/">Home</a> / <a href="#/shop">Shop</a>${q.c?' / '+esc(cn(q.c)):''}</p><div class="tb"><button class="btn o sm" onclick="FO=!FO;render()">☰ Filter</button><select onchange="srt(this.value)"><option value="">Default sorting</option><option value="pa" ${q.s==='pa'?'selected':''}>Price: low to high</option><option value="pd" ${q.s==='pd'?'selected':''}>Price: high to low</option></select></div>${FO?`<div class="chips"><a class="${q.c?'':'on'}" href="#/shop">All</a>${CT.map(c=>`<a class="${q.c===c.id?'on':''}" href="#/shop?c=${c.id}">${esc(c.name)}</a>`).join('')}</div>`:''}${q.q?`<p class="mu">Results for “${esc(q.q)}”</p>`:''}<div class="grid">${l.slice(0,LIM).map(card).join('')||'<p>No products found.</p>'}</div>${l.length>LIM?'<p style="text-align:center;margin-top:20px"><button class="btn o" onclick="LIM+=12;render()">Load more</button></p>':''}`},
 p:s=>{const p=gp(s[1]);if(!p)return PR.length?'<p>Product not found.</p>':'<p>Loading…</p>';if(IM[p.id]===undefined){IM[p.id]=null;db.doc('pimgs/'+p.id).get().then(d=>{IM[p.id]=d.exists?d.data().imgs:[];render()})}
@@ -149,7 +172,7 @@ let OD=null,PM='cod';
 addEventListener('scroll',()=>document.body.classList.toggle('scr',scrollY>innerHeight-90),{passive:true});
 function render(){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&$('app').contains(a))return;const {seg,q}=nav(),f=V[seg[0]||'home']||V.home;document.body.classList.toggle('home',!seg[0]||seg[0]==='home');$('app').innerHTML=f(seg,q);$('cn').textContent=CART.reduce((x,i)=>x+i.q,0);
  $('ft').innerHTML=`<h3 style="font-size:15px;margin-bottom:10px">Follow us</h3><div class="so">${soc()}</div><br><br>Copyright ${new Date().getFullYear()} © ${esc(ST.name||'xyzen.bd')}`;if(seg[0]==='account'&&USER)myOrders()}
-function nav(){const h=location.hash.slice(1)||'/',[p,qs]=h.split('?');return{seg:p.split('/').filter(Boolean),q:Object.fromEntries(new URLSearchParams(qs||''))}}
+function nav(){const h=location.hash.slice(1)||'/',[p,qs]=h.split('?');let sg=p.split('/').filter(Boolean);if(ADMAPP){if(!['admin','login'].includes(sg[0]))sg=['admin']}else if(sg[0]==='admin')sg=[];return{seg:sg,q:Object.fromEntries(new URLSearchParams(qs||''))}}
 addEventListener('hashchange',()=>{GI=0;SEL='';QTY=1;TAB='d';LIM=12;document.activeElement&&document.activeElement.blur();window.scrollTo(0,0);cl();render()});
 const srt=v=>{const {q}=nav();q.s=v;location.hash='#/shop?'+new URLSearchParams(q)};
 async function cpA(){const c=$('cpn').value.trim().toUpperCase();if(!c){CP=null;return render()}try{const d=await db.doc('coupons/'+c).get();if(!d.exists||d.data().off)throw 0;CP={code:c,...d.data()};toast('Coupon applied');render()}catch(e){CP=null;toast('Invalid coupon')}}

@@ -4,6 +4,8 @@
 <title>XYZEN.BD</title>
 <meta name="theme-color" content="#0b1020">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="admin.webmanifest">
+<link rel="apple-touch-icon" href="icon-admin-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Lato:wght@400;700;900&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <script>try{if(localStorage.getItem('xzdk')==='1')document.documentElement.classList.add('dk')}catch(e){}</script>
 <style>
@@ -130,6 +132,7 @@ const stock=p=>Object.values(p.sizes||{}).reduce((a,b)=>a+(+b||0),0),oos=p=>stoc
 const waU=o=>{const c=o.customer||{},py=o.pay||{},nm=((c.first||'')+' '+(c.last||'')).trim(),ad=[c.address,c.city,c.district].filter(Boolean).join(', '),due=Math.max(0,o.total-(py.paid??(py.method==='qr'?o.total:0))),m='প্রিয় '+nm+', XYZEN.BD থেকে আপনার অর্ডার #'+o.id.slice(0,6).toUpperCase()+' কনফার্ম করা হয়েছে ✅\nমোট: '+o.total+' টাকা\nডেলিভারির সময় দিতে হবে: '+due+' টাকা\nঠিকানা: '+ad+'\nকোনো তথ্য ভুল থাকলে জানাবেন। ধন্যবাদ!';return 'https://wa.me/88'+(c.phone||'')+'?text='+encodeURIComponent(m)};
 const fdB=c=>{const f=+ST.freeAbove;if(!(f>0))return'';const cur=c.sub-c.disc,left=f-cur;return left>0?`<div style="margin:10px 0;font-size:14px"><div style="margin-bottom:5px">Add <b>${tk(left)}</b> more for <b>free delivery</b></div><div style="height:7px;background:#e5e5e5;border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.min(100,Math.round(cur/f*100))}%;background:#1f9d55"></div></div></div>`:`<div style="margin:10px 0;font-size:14px;color:#1f9d55"><b>🎉 You get free delivery!</b></div>`};
 const lowN=p=>{const n=stock(p);return n>=1&&n<=5?n:0};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw-admin.js').catch(()=>{});
 let FBI='';
 function fbInit(){const id=String(ST.fbPixel||'').trim();if(ADMAPP||!/^\d{8,20}$/.test(id)||FBI===id)return;FBI=id;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',id);fbq('track','PageView');fbRoute(false)}
 const fbT=(e,d)=>{try{if(window.fbq&&FBI)fbq('track',e,d)}catch(x){}};

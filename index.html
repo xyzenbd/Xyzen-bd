@@ -383,13 +383,13 @@ addEventListener('hashchange',()=>D.open&&D.close());
 const add=()=>{const g=document.querySelector('#app .gal');if(!g||!pid()||$('xf'))return;const b=document.createElement('button');b.id='xf';b.className='xb';b.textContent='📏 Find my size';b.onclick=()=>open((g.querySelector('img.main')||{}).src,'find');g.after(b)};
 new MutationObserver(add).observe($('app'),{childList:true,subtree:true});add();
 // music: starts on first tap (browsers block autoplay)
-let ac,au_,on=false,off=localStorage.getItem('xmu')==='0';const M=$('xm');
-function pad(){ac=new (window.AudioContext||window.webkitAudioContext)();const g=ac.createGain();g.gain.value=.04;g.connect(ac.destination);
+let ac,au_,bad=false,on=false,off=localStorage.getItem('xmu')==='0';const M=$('xm');
+function pad(){ac=new (window.AudioContext||window.webkitAudioContext)();const g=ac.createGain();g.gain.value=.18;g.connect(ac.destination);
  const ch=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,207.7,246.9]];let n=0;
  const play=()=>{if(ac.state!=='running')return;const t=ac.currentTime;ch[n++%4].forEach(f=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.33,t+2.5);a.gain.linearRampToValueAtTime(0,t+7.5);o.connect(a).connect(g);o.start(t);o.stop(t+7.6)})};
  ac.resume().then(play);setInterval(play,6000)}
 function music(v){on=v;M.textContent=v?'♫':'♪';M.style.opacity=v?1:.5;
- if(ST.music){au_=au_||Object.assign(new Audio(ST.music),{loop:true,volume:.25});v?au_.play().catch(()=>{}):au_.pause()}
+ if(ST.music&&!bad){if(!au_){au_=Object.assign(new Audio(),{loop:true,volume:.3});au_.onerror=()=>{bad=true;au_=null;if(on)music(true)};au_.src=ST.music}v?au_.play().catch(()=>{}):au_.pause()}
  else if(v){ac?ac.resume():pad()}else if(ac)ac.suspend()}
 M.style.opacity=.5;M.onclick=e=>{e.stopPropagation();off=on;music(!on);localStorage.setItem('xmu',on?'1':'0')};
 addEventListener('click',e=>{if(!on&&!off&&e.target!==M)music(true)},{once:true,capture:true});

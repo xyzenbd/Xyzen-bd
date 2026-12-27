@@ -344,7 +344,11 @@ render();sv();
 .xc svg{display:block;margin:6px auto;fill:none;stroke:#111;stroke-width:2}
 .xtop{display:grid;grid-template-columns:2fr 3fr;gap:8px}.xtop.full{display:block}
 .xtop:not(.full) #xs>div{flex-wrap:wrap}.xtop:not(.full) #xs svg{max-width:100%;height:auto}.xtop:not(.full) #xs p{font-size:13px}
-#xf{display:block;width:100%;margin:20px 0}
+#xf{display:block;margin:12px 0}
+#xin{float:right;width:47%;margin:0 0 8px 6px;cursor:pointer;font-size:12px;line-height:1.5}
+#xin svg{fill:none;stroke:currentColor;stroke-width:2}#xin svg{max-width:100%;height:auto}
+#xin>div>div{width:68%!important}#xin>div>svg{width:28%}
+#app .qr{clear:both}
 #xbody{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 50%}
 .xl{stroke-dasharray:200;animation:xd 1.2s ease both}
 #xm{position:fixed;left:12px;bottom:84px;z-index:50;width:42px;height:42px;border-radius:50%;border:0;background:#111;color:#fff;box-shadow:0 0 0 1px #fff6}
@@ -389,7 +393,9 @@ function open(img,tab){const p=gp(pid());if(!p)return;const R=rows(p);
  D.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));D.querySelector('.xx').onclick=()=>D.close();show(tab||'size');if(!D.open)D.showModal()}
 document.addEventListener('click',e=>{const m=e.target.closest('.gal img.main');if(m){e.preventDefault();e.stopPropagation();open(m.src)}},true);
 addEventListener('hashchange',()=>D.open&&D.close());
-const add=()=>{const g=document.querySelector('#app .gal');if(!g||!pid()||$('xf'))return;const b=document.createElement('button');b.id='xf';b.className='xb';b.textContent='📏 Find my size';b.onclick=()=>open((g.querySelector('img.main')||{}).src,'find');$('app').append(b)};
+const add=()=>{const g=document.querySelector('#app .gal');if(!g||!pid()||$('xf'))return;const b=document.createElement('button');b.id='xf';b.className='xb';b.textContent='📏 Find my size';b.onclick=()=>open((g.querySelector('img.main')||{}).src,'find');g.after(b);
+ const p=gp(pid()),t=document.querySelector('#app .pt');if(!p||!t)return;const R=rows(p),r=R.find(r=>r.s===SEL)||R.find(r=>p.sizes&&p.sizes[r.s]>0)||R[0];if(!r)return;
+ const d=document.createElement('div');d.id='xin';d.innerHTML=card(r,p);d.onclick=()=>open((g.querySelector('img.main')||{}).src,'size');t.before(d)};
 new MutationObserver(add).observe($('app'),{childList:true,subtree:true});add();
 // music: starts on first tap (browsers block autoplay)
 let au_,on=false,off=localStorage.getItem('xmu')==='0';const M=$('xm');

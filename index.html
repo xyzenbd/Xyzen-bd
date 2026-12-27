@@ -363,19 +363,22 @@ render();sv();
 (()=>{
 const D=$('xd'),pid=()=>(location.hash.match(/^#\/p\/([^?\/]+)/)||[])[1];
 let H=170,W=65;
-const rg=s=>{const m=String(s||'').split('-').map(Number);return s&&m[0]?[m[0],m[1]||m[0]]:null};
-const rows=p=>String(p.ms||'').split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a[0]&&rg(a[1])&&+a[2]).map(a=>({s:a[0],w:a[1],wn:(rg(a[1])[0]+rg(a[1])[1])/2,l:+a[2],kg:rg(a[3]),cm:rg(a[4])}));
-function pick(p){const R=rows(p).filter(r=>!p.sizes||!(r.s in p.sizes)||p.sizes[r.s]>0),inR=(r,v)=>!r||(v>=r[0]&&v<=r[1]);
+const rg=s=>{const m=String(s||'').split(/[-–—]/).map(Number);return s&&m[0]?[m[0],m[1]||m[0]]:null};
+const avg=v=>{const a=rg(v);return a?(a[0]+a[1])/2:0};
+const rows=p=>String(p.ms||'').split('\n').map(l=>l.split(',').map(x=>x.trim())).map(a=>({s:a[0]||'',w:a[1]||'',wn:avg(a[1]),l:a[2]||'',ln:avg(a[2]),kg:rg(a[3]),cm:rg(a[4])})).filter(r=>r.wn||r.ln);
+const has=(p,r)=>{const k=r.s.split('/').filter(x=>p.sizes&&x in p.sizes);return !k.length||k.some(x=>p.sizes[x]>0)};
+const dims=r=>[r.w&&`Width ${esc(r.w)}″`,r.l&&`Length ${esc(r.l)}″`].filter(Boolean).join(' · ');
+function pick(p){const R=rows(p).filter(r=>r.s&&has(p,r)),inR=(r,v)=>!r||(v>=r[0]&&v<=r[1]);
  const set=R.filter(r=>r.kg||r.cm);
  const hit=set.find(r=>inR(r.kg,W)&&inR(r.cm,H));if(hit)return hit.s;
  const body=22+W*.23,want=p.fit==='regular'?5:9,off=r=>Math.abs((r.wn>32?r.wn:r.wn*2)-body-want);
- const best=R.filter(r=>!r.kg&&!r.cm).sort((a,b)=>off(a)-off(b))[0];return best&&off(best)<=4?best.s:null}
+ const best=R.filter(r=>!r.kg&&!r.cm&&r.wn).sort((a,b)=>off(a)-off(b))[0];return best&&off(best)<=4?best.s:null}
 const shirt=(r,boxy)=>`<svg viewBox="0 0 200 180" width="200" role="img" aria-label="Size diagram"><path d="${boxy?'M70 20Q100 40 130 20L188 48L172 86L156 78V150H44V78L28 86L12 48Z':'M72 20Q100 38 128 20L176 46L162 80L146 70L142 165H58L54 70L38 80L24 46Z'}"/><path class="xl" stroke="#3b7d3b" d="M${boxy?44:55} 82H${boxy?156:145}"/><path class="xl" stroke="#2b55c4" d="M124 26V${boxy?150:165}"/></svg><p style="text-align:center;margin:0"><b style="color:#3b7d3b">Width ${esc(r.w)}″</b> · <b style="color:#2b55c4">Length ${r.l}″</b></p>`;
 const ft=c=>{const i=Math.round(c/2.54);return `${i/12|0}′${i%12}″`};
 // drawing is generated from the numbers typed in admin
-function card(r,p){const sx=Math.min(1.25,Math.max(.75,r.wn/(r.wn>32?46:23))).toFixed(2),sy=Math.min(1.25,Math.max(.75,r.l/27)).toFixed(2),y=c=>150-(c-140)*2;
+function card(r,p){const sx=Math.min(1.25,Math.max(.75,r.wn?r.wn/(r.wn>32?46:23):1)).toFixed(2),sy=Math.min(1.25,Math.max(.75,r.ln?r.ln/27:1)).toFixed(2),y=c=>150-(c-140)*2;
  let h='';if(r.cm){const [a,b]=r.cm,m=(a+b)/2,k=(m/185).toFixed(2);h=`<svg viewBox="0 0 110 180" width="90" aria-hidden="true"><g style="animation:xg 1s both;transform-origin:30px 170px"><g transform="translate(30 170) scale(${k})"><circle cy="-150" r="13"/><path d="M0 -137V-70M-24 -95L0 -130L24 -95M-18 0L0 -70L18 0"/></g></g><rect x="70" y="${y(b)}" width="12" height="${Math.max(4,y(a)-y(b))}" fill="#f2b705" stroke="none" style="animation:xu .8s .5s both"/><path class="xl" d="M70 10V170"/></svg>`}
- return `<div style="display:flex;align-items:center;justify-content:center"><div style="width:190px"><div style="animation:xg 1s both"><div style="transform:scale(${sx},${sy});margin:14px 0">${shirt(r,p.fit!=='regular').split('<p style')[0]}</div></div></div>${h}</div><p style="text-align:center;margin:4px 0"><b>Size ${esc(r.s)}</b> · Width ${esc(r.w)}″ · Length ${r.l}″${r.cm?`<br>উচ্চতা ${ft(r.cm[0])}–${ft(r.cm[1])} (${r.cm[0]}–${r.cm[1]} cm)`:''}${r.kg?`<br>ওজন ${r.kg[0]}–${r.kg[1]} kg`:''}</p>`}
+ return `<div style="display:flex;align-items:center;justify-content:center"><div style="width:190px"><div style="animation:xg 1s both"><div style="transform:scale(${sx},${sy});margin:14px 0">${shirt(r,p.fit!=='regular').split('<p style')[0]}</div></div></div>${h}</div><p style="text-align:center;margin:4px 0">${r.s?`<b>Size ${esc(r.s)}</b> · `:''}${dims(r)}${r.cm?`<br>উচ্চতা ${ft(r.cm[0])}–${ft(r.cm[1])} (${r.cm[0]}–${r.cm[1]} cm)`:''}${r.kg?`<br>ওজন ${r.kg[0]}–${r.kg[1]} kg`:''}</p>`}
 function fit(p){const boxy=p.fit!=='regular';return `<h3>Find your fit ${boxy?'· Boxy fit':''}</h3>
 <svg viewBox="0 0 120 170" width="110"><circle cx="60" cy="20" r="13"/><g id="xbody"><path d="${boxy?'M22 42H98L108 80L92 85L87 68V108H33V68L28 85L12 80Z':'M36 42H84L100 82L90 86L78 62L76 108H44L42 62L30 86L20 82Z'}"/><path stroke-dasharray="4 4" d="M34 68H86"/></g><path d="M46 108L42 165M74 108L78 165M60 122L56 165M60 122L64 165"/></svg>
 <div>Height <b id="xhv"></b><input type="range" id="xh" min="140" max="200" value="${H}"></div><div>Weight <b id="xwv"></b><input type="range" id="xw" min="35" max="120" value="${W}"></div><p id="xr" aria-live="polite"></p><div id="xa"></div>`}
@@ -387,14 +390,14 @@ function open(img,tab){const p=gp(pid());if(!p)return;const R=rows(p);
  const show=t=>{D.querySelector('.xtop').classList.toggle('full',t==='find');D.querySelectorAll('.xb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(t==='find'){$('xt').innerHTML=fit(p);bindFit(p);return}
   if(!R.length){$('xt').innerHTML='<p>এই পণ্যের মাপ এখনো দেওয়া হয়নি।</p>';return}
-  $('xt').innerHTML='<div>'+R.map((r,i)=>`<button class="xb" data-i="${i}">${esc(r.s)}</button>`).join('')+'</div><div id="xs"></div>';
+  $('xt').innerHTML='<div>'+R.map((r,i)=>`<button class="xb" data-i="${i}">${esc(r.s||'মাপ')}</button>`).join('')+'</div><div id="xs"></div>';
   const sel=i=>{$('xs').innerHTML=card(R[i],p);D.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))};
-  D.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>sel(+b.dataset.i));sel(Math.max(0,R.findIndex(r=>r.s===SEL)))};
+  D.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>sel(+b.dataset.i));sel(Math.max(0,R.findIndex(r=>r.s.split('/').includes(SEL))))};
  D.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));D.querySelector('.xx').onclick=()=>D.close();show(tab||'size');if(!D.open)D.showModal()}
 document.addEventListener('click',e=>{const m=e.target.closest('.gal img.main');if(m){e.preventDefault();e.stopPropagation();open(m.src)}},true);
 addEventListener('hashchange',()=>D.open&&D.close());
 const add=()=>{const g=document.querySelector('#app .gal');if(!g||!pid()||$('xf'))return;const b=document.createElement('button');b.id='xf';b.className='xb';b.textContent='📏 Find my size';b.onclick=()=>open((g.querySelector('img.main')||{}).src,'find');g.after(b);
- const p=gp(pid()),t=document.querySelector('#app .pt');if(!p||!t)return;const R=rows(p),r=R.find(r=>r.s===SEL)||R.find(r=>p.sizes&&p.sizes[r.s]>0)||R[0];if(!r)return;
+ const p=gp(pid()),t=document.querySelector('#app .pt');if(!p||!t)return;const R=rows(p),r=R.find(r=>r.s.split('/').includes(SEL))||R.find(r=>has(p,r))||R[0];if(!r)return;
  const d=document.createElement('div');d.id='xin';d.innerHTML=card(r,p);d.onclick=()=>open((g.querySelector('img.main')||{}).src,'size');t.before(d)};
 new MutationObserver(add).observe($('app'),{childList:true,subtree:true});add();
 // music: starts on first tap (browsers block autoplay)

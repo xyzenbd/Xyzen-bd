@@ -331,4 +331,69 @@ function aSet(){const f=(k,l,t='text')=>`<label>${l}</label><input id="s_${k}" t
 async function setS(){const d={};['name','accent','ann','heroBtn','wa','ig','fb','em','qrNote','cldName','cldPreset','fbPixel'].forEach(k=>d[k]=$('s_'+k).value.trim());d.sizeGuide=$('s_sizeGuide').value;['feeIn','feeOut','freeAbove','advance'].forEach(k=>{const v=$('s_'+k).value;if(v!=='')d[k]=+v});d.about=$('s_about').value;d.cod=$('s_cod').checked;
  const h=$('s_hero').files[0],q=$('s_qr').files[0];if(h)d.hero=await img(h,1100,.7);if(q)d.qr=await img(q,600,.85);await db.doc('settings/site').set(d,{merge:true});toast('Saved ✓')}
 render();sv();
-</script></body></html>
+</script><style>
+#xd{border:0;padding:0;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;background:#000;color:#111;overflow:auto}
+.xbg{position:fixed;inset:-40px;background:center/cover;filter:blur(18px) brightness(.6);animation:xz 14s ease-out both}
+.xw{position:relative;min-height:100%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px;padding:56px 16px}
+.xph{max-width:min(440px,92vw);max-height:62vh;border-radius:14px;box-shadow:0 24px 60px #000a;animation:xu .6s both}
+.xc{width:min(360px,100%);box-sizing:border-box;background:#fffffff0;border-radius:18px;padding:18px;animation:xu .6s .15s both}
+.xc h3{margin:0 0 6px}.xc input[type=range]{width:100%;accent-color:#111}
+.xx{position:fixed;top:12px;right:14px;z-index:2;border:0;border-radius:50%;width:40px;height:40px;font-size:22px;background:#fff;color:#111}
+.xb{border:1.5px solid #111;background:#fff;color:#111;border-radius:30px;padding:9px 16px;margin:8px 8px 0 0;font-weight:700}
+.xb.on{background:#111;color:#fff}
+.xc svg{display:block;margin:6px auto;fill:none;stroke:#111;stroke-width:2}
+#xbody{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 50%}
+.xl{stroke-dasharray:200;animation:xd 1.2s ease both}
+#xm{position:fixed;left:12px;bottom:84px;z-index:50;width:42px;height:42px;border-radius:50%;border:0;background:#111;color:#fff;box-shadow:0 0 0 1px #fff6}
+@keyframes xu{from{opacity:0;transform:translateY(30px) scale(.94)}}
+@keyframes xz{from{transform:scale(1.25)}}
+@keyframes xd{from{stroke-dashoffset:200}}
+@media(prefers-reduced-motion:reduce){#xd *{animation:none!important;transition:none!important}}
+</style>
+<dialog id="xd"></dialog><button id="xm" aria-label="Music on or off">♪</button>
+<script>
+(()=>{
+const D=$('xd'),pid=()=>(location.hash.match(/^#\/p\/([^?\/]+)/)||[])[1];
+let H=170,W=65;
+const rg=s=>{const m=String(s||'').split('-').map(Number);return s&&m[0]?[m[0],m[1]||m[0]]:null};
+const rows=p=>String(p.ms||'').split('\n').map(l=>l.split(',').map(x=>x.trim())).filter(a=>a[0]&&+a[1]&&+a[2]).map(a=>({s:a[0],w:+a[1],l:+a[2],kg:rg(a[3]),cm:rg(a[4])}));
+function pick(p){const R=rows(p).filter(r=>!p.sizes||!(r.s in p.sizes)||p.sizes[r.s]>0),inR=(r,v)=>!r||(v>=r[0]&&v<=r[1]);
+ const set=R.filter(r=>r.kg||r.cm);
+ const hit=set.find(r=>inR(r.kg,W)&&inR(r.cm,H));if(hit)return hit.s;
+ const body=22+W*.23,want=p.fit==='regular'?5:9,off=r=>Math.abs((r.w>32?r.w:r.w*2)-body-want);
+ const best=R.filter(r=>!r.kg&&!r.cm).sort((a,b)=>off(a)-off(b))[0];return best&&off(best)<=4?best.s:null}
+const shirt=(r,boxy)=>`<svg viewBox="0 0 200 180" width="200" role="img" aria-label="Size diagram"><path d="${boxy?'M70 20Q100 40 130 20L188 48L172 86L156 78V150H44V78L28 86L12 48Z':'M72 20Q100 38 128 20L176 46L162 80L146 70L142 165H58L54 70L38 80L24 46Z'}"/><path class="xl" stroke="#3b7d3b" d="M${boxy?44:55} 82H${boxy?156:145}"/><path class="xl" stroke="#2b55c4" d="M124 26V${boxy?150:165}"/></svg><p style="text-align:center;margin:0"><b style="color:#3b7d3b">Width ${r.w}″</b> · <b style="color:#2b55c4">Length ${r.l}″</b></p>`;
+function fit(p){const boxy=p.fit!=='regular';return `<h3>Find your fit ${boxy?'· Boxy fit':''}</h3>
+<svg viewBox="0 0 120 170" width="110"><circle cx="60" cy="20" r="13"/><g id="xbody"><path d="${boxy?'M22 42H98L108 80L92 85L87 68V108H33V68L28 85L12 80Z':'M36 42H84L100 82L90 86L78 62L76 108H44L42 62L30 86L20 82Z'}"/><path stroke-dasharray="4 4" d="M34 68H86"/></g><path d="M46 108L42 165M74 108L78 165M60 122L56 165M60 122L64 165"/></svg>
+<div>Height <b id="xhv"></b><input type="range" id="xh" min="140" max="200" value="${H}"></div><div>Weight <b id="xwv"></b><input type="range" id="xw" min="35" max="120" value="${W}"></div><p id="xr" aria-live="polite"></p>`}
+function upd(p){const i=Math.round(H/2.54);$('xhv').textContent=`${i/12|0}′${i%12}″`;$('xwv').textContent=W+' kg';$('xbody').style.transform=`scaleX(${(.75+W/260).toFixed(2)})`;const s=pick(p);$('xr').innerHTML=s?`আপনার জন্য সাইজ <b style="font-size:22px">${esc(s)}</b>`:'কাছাকাছি কোনো সাইজ পাওয়া যায়নি';}
+function bindFit(p){for(const [id,f] of [['xh',v=>H=v],['xw',v=>W=v]])$(id).oninput=e=>{f(+e.target.value);upd(p)};upd(p)}
+function open(img,tab){const p=gp(pid());if(!p)return;const R=rows(p);
+ D.innerHTML=`<div class="xbg"></div><button class="xx" aria-label="Close">×</button><div class="xw"><img class="xph" alt=""><div class="xc"><h3>${esc(p.name)}</h3><b>${tk(np(p))}</b><div><button class="xb" data-t="size">Size & fit</button><button class="xb" data-t="find">Find my size</button></div><div id="xt"></div></div></div>`;
+ const src=img||p.thumb||'';D.querySelector('.xbg').style.backgroundImage=`url("${src}")`;D.querySelector('.xph').src=src;
+ const show=t=>{D.querySelectorAll('.xb').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t==='find'){$('xt').innerHTML=fit(p);bindFit(p);return}
+  if(!R.length){$('xt').innerHTML='<p>এই পণ্যের মাপ এখনো দেওয়া হয়নি।</p>';return}
+  $('xt').innerHTML='<div>'+R.map((r,i)=>`<button class="xb" data-i="${i}">${esc(r.s)}</button>`).join('')+'</div><div id="xs"></div>';
+  const sel=i=>{$('xs').innerHTML=shirt(R[i],p.fit!=='regular');D.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('on',+b.dataset.i===i))};
+  D.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>sel(+b.dataset.i));sel(Math.max(0,R.findIndex(r=>r.s===SEL)))};
+ D.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));D.querySelector('.xx').onclick=()=>D.close();show(tab||'size');if(!D.open)D.showModal()}
+document.addEventListener('click',e=>{const m=e.target.closest('.gal img.main');if(m){e.preventDefault();e.stopPropagation();open(m.src)}},true);
+addEventListener('hashchange',()=>D.open&&D.close());
+const add=()=>{const g=document.querySelector('#app .gal');if(!g||!pid()||$('xf'))return;const b=document.createElement('button');b.id='xf';b.className='xb';b.textContent='📏 Find my size';b.onclick=()=>open((g.querySelector('img.main')||{}).src,'find');g.after(b)};
+new MutationObserver(add).observe($('app'),{childList:true,subtree:true});add();
+// music: starts on first tap (browsers block autoplay)
+let ac,au_,on=false,off=localStorage.getItem('xmu')==='0';const M=$('xm');
+function pad(){ac=new (window.AudioContext||window.webkitAudioContext)();const g=ac.createGain();g.gain.value=.04;g.connect(ac.destination);
+ const ch=[[220,261.6,329.6],[174.6,220,261.6],[196,246.9,293.7],[164.8,207.7,246.9]];let n=0;
+ const play=()=>{if(ac.state!=='running')return;const t=ac.currentTime;ch[n++%4].forEach(f=>{const o=ac.createOscillator(),a=ac.createGain();o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.33,t+2.5);a.gain.linearRampToValueAtTime(0,t+7.5);o.connect(a).connect(g);o.start(t);o.stop(t+7.6)})};
+ ac.resume().then(play);setInterval(play,6000)}
+function music(v){on=v;M.textContent=v?'♫':'♪';M.style.opacity=v?1:.5;
+ if(ST.music){au_=au_||Object.assign(new Audio(ST.music),{loop:true,volume:.25});v?au_.play().catch(()=>{}):au_.pause()}
+ else if(v){ac?ac.resume():pad()}else if(ac)ac.suspend()}
+M.style.opacity=.5;M.onclick=e=>{e.stopPropagation();off=on;music(!on);localStorage.setItem('xmu',on?'1':'0')};
+addEventListener('click',e=>{if(!on&&!off&&e.target!==M)music(true)},{once:true,capture:true});
+document.addEventListener('visibilitychange',()=>on&&(au_?(document.hidden?au_.pause():au_.play()):ac&&(document.hidden?ac.suspend():ac.resume())));
+})();
+</script>
+</body></html>
